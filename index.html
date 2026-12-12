@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Certificate Course in AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (playful English), Poppins, and Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Sinhala:wght@500;600;700;800;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js for fun playful tap sounds (synthesized, no external URLs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        /* Custom Fonts & Base Styling */
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 100%);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-fredoka {
+            font-family: 'Fredoka', 'Noto Sans Sinhala', sans-serif;
+        }
+
+        .font-sinhala {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+
+        /* Smartphone Frame Container on Desktop, Full Screen on Mobile */
+        .phone-shell {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #13092b 0%, #1d1042 35%, #111827 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 480px) {
+            .phone-shell {
+                min-height: 92vh;
+                margin-top: 2rem;
+                margin-bottom: 2rem;
+                border-radius: 38px;
+                border: 6px solid #312e81;
+                box-shadow: 0 25px 60px -15px rgba(139, 92, 246, 0.45), 0 0 30px rgba(56, 189, 248, 0.25);
+            }
+        }
+
+        /* Floating & Bouncing Keyframe Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(250, 204, 21, 0.45), 0 0 30px rgba(236, 72, 153, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(250, 204, 21, 0.8), 0 0 45px rgba(56, 189, 248, 0.6); }
+        }
+
+        @keyframes waveBar {
+            0%, 100% { height: 25%; }
+            50% { height: 95%; }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 2.8s infinite;
+        }
+
+        .animate-spin-slow {
+            animation: spinSlow 14s linear infinite;
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #fde047, #38bdf8, #f472b6, #fde047);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        /* Tactile Kid-Friendly 3D Push Button Effect */
+        .kid-card {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .kid-card:active {
+            transform: scale(0.95) translateY(3px);
+        }
+
+        .btn-3d {
+            box-shadow: 0 6px 0 #b45309, 0 12px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.15s ease;
+        }
+        .btn-3d:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #b45309, 0 5px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Animated Background Blobs */
+        .bg-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(55px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Equalizer Bars for Music Card */
+        .eq-bar {
+            width: 4px;
+            border-radius: 9999px;
+            background: #fde047;
+            animation: waveBar 0.9s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; background: #38bdf8; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; background: #f472b6; }
+        .eq-bar:nth-child(4) { animation-delay: 0.1s; background: #4ade80; }
+    </style>
+</head>
+<body class="flex justify-center items-start min-h-screen text-white selection:bg-pink-500 selection:text-white">
+
+    <!-- Main Mobile-First Container -->
+    <main class="phone-shell flex flex-col justify-between shadow-2xl">
+        
+        <!-- Decorative Ambient Glowing Orbs -->
+        <div class="bg-orb w-56 h-56 bg-fuchsia-600 -top-10 -left-12"></div>
+        <div class="bg-orb w-64 h-64 bg-cyan-500 top-64 -right-16"></div>
+        <div class="bg-orb w-60 h-60 bg-amber-500 bottom-32 -left-16"></div>
+
+        <!-- Confetti / Sparkle Burst Canvas Overlay -->
+        <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+        <!-- Content Wrapper -->
+        <div class="relative z-10 px-4 pt-5 pb-6 flex-1 flex flex-col gap-5">
+
+            <!-- Top Status Pill & Sound Toggle -->
+            <header class="flex items-center justify-between">
+                <div class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="text-xs font-bold tracking-wide text-cyan-200 uppercase">Kids Tech Academy 🇱🇰</span>
+                </div>
+                <button id="soundToggle" onclick="toggleSound()" aria-label="Toggle Sound" class="bg-white/15 hover:bg-white/25 active:scale-90 transition p-2 rounded-full border border-white/20 text-xs flex items-center gap-1 font-semibold text-amber-300">
+                    <span id="soundIcon">🔊</span>
+                    <span id="soundLabel">Sound On</span>
+                </button>
+            </header>
+
+            <!-- Hero Section: Title, Robot Mascot & Main Sinhala Hook -->
+            <section class="text-center relative mt-1">
+                <!-- Floating Cute AI Robot Mascot SVG -->
+                <div class="flex justify-center mb-2">
+                    <div class="relative animate-float cursor-pointer" onclick="triggerMagicBurst(event, '🤖 AI Magic!')">
+                        <!-- Rotating Halo Ring -->
+                        <div class="absolute -inset-2 rounded-full border-2 border-dashed border-cyan-400/60 animate-spin-slow"></div>
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 p-1 shadow-lg shadow-purple-500/40 flex items-center justify-center">
+                            <!-- Custom SVG Cute Kid-Friendly AI Robot -->
+                            <svg viewBox="0 0 100 100" class="w-16 h-16">
+                                <!-- Antenna -->
+                                <line x1="50" y1="8" x2="50" y2="22" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="50" cy="7" r="5" fill="#f43f5e"/>
+                                <!-- Ears -->
+                                <rect x="12" y="40" width="8" height="20" rx="4" fill="#38bdf8"/>
+                                <rect x="80" y="40" width="8" height="20" rx="4" fill="#38bdf8"/>
+                                <!-- Head -->
+                                <rect x="20" y="22" width="60" height="52" rx="18" fill="#ffffff"/>
+                                <!-- Visor Screen -->
+                                <rect x="27" y="31" width="46" height="28" rx="10" fill="#0f172a"/>
+                                <!-- Glowing Eyes -->
+                                <circle cx="40" cy="44" r="5.5" fill="#38bdf8"/>
+                                <circle cx="41.5" cy="42.5" r="2" fill="#ffffff"/>
+                                <circle cx="60" cy="44" r="5.5" fill="#38bdf8"/>
+                                <circle cx="61.5" cy="42.5" r="2" fill="#ffffff"/>
+                                <!-- Happy Smile -->
+                                <path d="M 43 52 Q 50 57 57 52" stroke="#fde047" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <!-- Cheeks -->
+                                <circle cx="33" cy="51" r="2.5" fill="#f472b6" opacity="0.8"/>
+                                <circle cx="67" cy="51" r="2.5" fill="#f472b6" opacity="0.8"/>
+                                <!-- Little Neck/Collar -->
+                                <rect x="36" y="76" width="28" height="10" rx="5" fill="#fde047"/>
+                            </svg>
+                        </div>
+                        <span class="absolute -bottom-1 -right-2 bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">FOR KIDS!</span>
+                    </div>
+                </div>
+
+                <!-- Main Course Title -->
+                <div class="inline-block bg-gradient-to-r from-cyan-500/20 via-fuchsia-500/20 to-amber-500/20 border border-white/20 rounded-2xl px-4 py-1.5 mb-2 backdrop-blur-sm">
+                    <h1 class="font-fredoka text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow">
+                        Certificate Course in <span class="text-amber-300">AI</span>
+                    </h1>
+                </div>
+
+                <!-- Main Sinhala Tagline -->
+                <h2 class="font-sinhala text-3xl sm:text-4xl font-black shimmer-text leading-tight drop-shadow-md mt-1">
+                    AI වලින් වැඩගමු ✨
+                </h2>
+                <p class="text-xs sm:text-sm text-indigo-200 mt-1 font-medium">
+                    පොඩ්ඩන්ටම ගැලපෙන සුපිරිම AI පාඨමාලාව! 🚀
+                </p>
+            </section>
+
+            <!-- Interactive Live "AI Video & Animation" Showcase Player -->
+            <section class="bg-slate-900/80 backdrop-blur-md border-2 border-indigo-400/40 rounded-3xl p-3 shadow-xl animate-pulse-glow">
+                <div class="flex items-center justify-between mb-2 px-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <span class="text-[11px] font-bold text-cyan-300 ml-1">AI Magic Live Preview 🎬</span>
+                    </div>
+                    <span id="sceneBadge" class="text-[11px] font-bold bg-fuchsia-600/80 px-2.5 py-0.5 rounded-full text-white">
+                        1/3 • කාටුන් & වීඩියෝ
+                    </span>
+                </div>
+
+                <!-- Interactive Canvas Video Screen -->
+                <div class="relative w-full h-40 rounded-2xl overflow-hidden bg-slate-950 border border-white/10">
+                    <canvas id="aiMagicCanvas" class="w-full h-full block"></canvas>
+                    
+                    <!-- Tap overlay prompt -->
+                    <button onclick="nextPreviewScene(event)" class="absolute bottom-2 right-2 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/25 flex items-center gap-1 active:scale-95 transition">
+                        <span>ඊළඟ වීඩියෝව</span>
+                        <span>⏭️</span>
+                    </button>
+                </div>
+
+                <!-- Scene Selector Pills -->
+                <div class="grid grid-cols-3 gap-1.5 mt-2.5">
+                    <button onclick="setPreviewScene(0, event)" id="tab-0" class="scene-tab bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold py-1.5 px-2 rounded-xl shadow transition">
+                        🎬 කාටුන්
+                    </button>
+                    <button onclick="setPreviewScene(1, event)" id="tab-1" class="scene-tab bg-white/10 text-indigo-200 text-xs font-bold py-1.5 px-2 rounded-xl transition">
+                        🎵 සිංදු & Music
+                    </button>
+                    <button onclick="setPreviewScene(2, event)" id="tab-2" class="scene-tab bg-white/10 text-indigo-200 text-xs font-bold py-1.5 px-2 rounded-xl transition">
+                        🎮 Games
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section Heading: What You Will Learn -->
+            <section>
+                <div class="flex items-center justify-center gap-2 mb-3">
+                    <span class="h-0.5 w-8 bg-gradient-to-r from-transparent to-amber-400 rounded-full"></span>
+                    <h3 class="text-sm font-extrabold text-amber-300 tracking-wide">
+                        ඔයාට ඉගෙනගන්න පුළුවන් දේවල් 👇
+                    </h3>
+                    <span class="h-0.5 w-8 bg-gradient-to-l from-transparent to-amber-400 rounded-full"></span>
+                </div>
+
+                <!-- 6 Interactive Feature Cards Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    
+                    <!-- 1. වීඩියෝ හදන්න -->
+                    <div onclick="selectTopic(this, 'වීඩියෝ හදන්න', 'AI පාවිච්චි කරලා ඔයාගේම ලස්සන වීඩියෝ නිර්මාණය කරමු!', 0, event)" class="kid-card cursor-pointer bg-gradient-to-br from-rose-500 to-orange-500 p-3.5 rounded-3xl shadow-lg border-2 border-white/25 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl drop-shadow">🎥</span>
+                            <span class="bg-black/25 text-[10px] font-bold px-2 py-0.5 rounded-full">AI Video</span>
+                        </div>
+                        <div class="mt-3">
+                            <h4 class="font-sinhala font-extrabold text-base sm:text-lg leading-snug text-white drop-shadow-sm">
+                                වීඩියෝ හදන්න
+                            </h4>
+                            <p class="text-[11px] text-rose-100 mt-0.5">AI Video Maker</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. කාටුන් -->
+                    <div onclick="selectTopic(this, 'කාටුන්', 'ඔයා ආසම කාටුන් චරිත සහ කතා AI වලින් හදමු!', 0, event)" class="kid-card cursor-pointer bg-gradient-to-br from-amber-400 to-orange-500 p-3.5 rounded-3xl shadow-lg border-2 border-white/25 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl drop-shadow">🦁</span>
+                            <span class="bg-black/25 text-[10px] font-bold px-2 py-0.5 rounded-full">3D / 2D</span>
+                        </div>
+                        <div class="mt-3">
+                            <h4 class="font-sinhala font-extrabold text-base sm:text-lg leading-snug text-slate-950">
+                                කාටුන්
+                            </h4>
+                            <p class="text-[11px] text-amber-950 font-semibold mt-0.5">Cartoon Animation</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. වෙළද දැන්වීම් -->
+                    <div onclick="selectTopic(this, 'වෙළද දැන්වීම්', 'ආකර්ෂණීය වෙළඳ දැන්වීම් (Ads) පහසුවෙන් හදමු!', 0, event)" class="kid-card cursor-pointer bg-gradient-to-br from-cyan-500 to-blue-600 p-3.5 rounded-3xl shadow-lg border-2 border-white/25 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl drop-shadow">📢</span>
+                            <span class="bg-black/25 text-[10px] font-bold px-2 py-0.5 rounded-full">Smart Ads</span>
+                        </div>
+                        <div class="mt-3">
+                            <h4 class="font-sinhala font-extrabold text-base sm:text-lg leading-snug text-white drop-shadow-sm">
+                                වෙළද දැන්වීම්
+                            </h4>
+                            <p class="text-[11px] text-cyan-100 mt-0.5">Creative Ads</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. මියුසික් වීඩියෝස් -->
+                    <div onclick="selectTopic(this, 'මියුසික් වීඩියෝස්', 'සිංදු වලට ගැලපෙන සුපිරි Music Videos නිර්මාණය කරමු!', 1, event)" class="kid-card cursor-pointer bg-gradient-to-br from-fuchsia-600 to-purple-700 p-3.5 rounded-3xl shadow-lg border-2 border-white/25 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl drop-shadow">🎬</span>
+                            <div class="flex items-end gap-0.5 h-4 bg-black/25 px-1.5 py-1 rounded-full">
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <h4 class="font-sinhala font-extrabold text-base sm:text-lg leading-snug text-white drop-shadow-sm">
+                                මියුසික් වීඩියෝස්
+                            </h4>
+                            <p class="text-[11px] text-fuchsia-100 mt-0.5">AI Music Videos</p>
+                        </div>
+                    </div>
+
+                    <!-- 5. සිංදු -->
+                    <div onclick="selectTopic(this, 'සිංදු', 'ඔයාගේම පද වලින් ලස්සන AI සිංදු හදමු!', 1, event)" class="kid-card cursor-pointer bg-gradient-to-br from-emerald-500 to-teal-600 p-3.5 rounded-3xl shadow-lg border-2 border-white/25 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl drop-shadow">🎵</span>
+                            <div class="flex items-end gap-0.5 h-4 bg-black/25 px-1.5 py-1 rounded-full">
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <h4 class="font-sinhala font-extrabold text-base sm:text-lg leading-snug text-white drop-shadow-sm">
+                                සිංදු
+                            </h4>
+                            <p class="text-[11px] text-emerald-100 mt-0.5">AI Songs & Music</p>
+                        </div>
+                    </div>
+
+                    <!-- 6. පරිගණක ක්‍රීඩා හදන්න ඉගනගමු -->
+                    <div onclick="selectTopic(this, 'පරිගණක ක්‍රීඩා හදන්න ඉගනගමු', 'Game ගහනවා වෙනුවට ඔයාගේම Computer Game එකක් හදමු!', 2, event)" class="kid-card cursor-pointer bg-gradient-to-br from-indigo-500 via-violet-600 to-purple-600 p-3.5 rounded-3xl shadow-lg border-2 border-amber-300/60 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <span class="text-3xl drop-shadow">🎮</span>
+                            <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">HOT!</span>
+                        </div>
+                        <div class="mt-3">
+                            <h4 class="font-sinhala font-extrabold text-sm sm:text-base leading-snug text-white drop-shadow-sm">
+                                පරිගණක ක්‍රීඩා හදන්න ඉගනගමු
+                            </h4>
+                            <p class="text-[11px] text-indigo-100 mt-0.5">Game Development</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Highlight Callout Card: Exact Sinhala Message -->
+            <section class="relative mt-1">
+                <div class="bg-gradient-to-br from-amber-300 via-yellow-300 to-orange-300 text-slate-950 rounded-3xl p-4 sm:p-5 shadow-2xl border-4 border-white relative overflow-hidden">
+                    <!-- Fun Top Badges -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                        <span class="bg-rose-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+                            🚫 Note ලියන්නේ නෑ!
+                        </span>
+                        <span class="bg-indigo-700 text-white text-xs font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+                            📱 Smart Phone Only
+                        </span>
+                        <span class="bg-emerald-700 text-white text-xs font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+                            ⏳ මාස 03 යි!
+                        </span>
+                    </div>
+
+                    <!-- Exact Required Sinhala Copy -->
+                    <p class="font-sinhala text-center text-base sm:text-lg font-extrabold leading-relaxed text-slate-900">
+                        “Note ලියන්නේ නැතුව Data ටිකක් දාගෙන ඔයාගේ Smart Phone එකත් අරගෙන එන්න. මාස 03 කින් පාඨමාලව සම්පූර්ණ කර ගන්න.”
+                    </p>
+
+                    <!-- Interactive Action Button -->
+                    <div class="mt-4 flex justify-center">
+                        <button onclick="openJoinModal(event)" class="btn-3d w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-sinhala font-black text-base sm:text-lg py-3 px-6 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🚀 දැන්ම එකතු වෙන්න!</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="relative z-10 bg-slate-950/90 border-t border-white/15 px-4 py-4 text-center">
+            <div class="flex items-center justify-center gap-1.5 mb-1">
+                <span class="text-amber-400 text-sm">🎓</span>
+                <p class="font-fredoka text-xs sm:text-sm font-bold text-cyan-300 tracking-wide">
+                    Chaagaa Institute of Copmuter Technologies
+                </p>
+            </div>
+            <p class="text-[11px] text-slate-400">
+                Future AI Creators • Sri Lanka 🇱🇰
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Custom Interactive Modal (Replaces alert() cleanly) -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm transition-opacity">
+        <div class="bg-gradient-to-b from-indigo-900 to-slate-900 border-2 border-cyan-400/60 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl transform scale-95 transition-transform" id="modalBox">
+            <div id="modalEmoji" class="text-5xl mb-2 animate-bounce">🎉</div>
+            <h3 id="modalTitle" class="font-sinhala text-xl font-black text-amber-300 mb-2">
+                සුපිරි තේරීමක්!
+            </h3>
+            <p id="modalBody" class="font-sinhala text-sm text-indigo-100 leading-relaxed mb-5">
+                ඔයාගේ Smart Phone එකයි Data ටිකකුයි අරගෙන එන්න. මාස 03 කින් AI වැඩ්ඩෙක් වෙමු!
+            </p>
+            <button onclick="closeModal()" class="w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-sinhala font-extrabold py-2.5 px-5 rounded-2xl shadow-lg active:scale-95 transition">
+                හරි, එළ! 👍
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Sound Effects Engine using Tone.js (Synthesized playful chimes, zero external audio files)
+         */
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 }
+                }).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playPopSound(notes = ["C5", "E5", "G5"]) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const now = Tone.now();
+                notes.forEach((note, idx) => {
+                    synth.triggerAttackRelease(note, "16n", now + idx * 0.06);
+                });
+            } catch (e) {
+                // Ignore audio context restrictions if not interacted yet
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            if (soundEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'Sound On';
+                playPopSound(["E5", "G5"]);
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Muted';
+            }
+        }
+
+        /**
+         * Interactive AI Magic Preview Canvas (Simulates animated Cartoon, Music Video & Game scenes)
+         */
+        const previewCanvas = document.getElementById('aiMagicCanvas');
+        const pCtx = previewCanvas.getContext('2d');
+        let currentScene = 0;
+        let animFrame = 0;
+
+        const sceneTitles = [
+            "1/3 • කාටුන් & වීඩියෝ",
+            "2/3 • සිංදු & මියුසික්",
+            "3/3 • පරිගණක ක්‍රීඩා (Games)"
+        ];
+
+        function resizePreviewCanvas() {
+            const rect = previewCanvas.parentElement.getBoundingClientRect();
+            previewCanvas.width = rect.width * window.devicePixelRatio;
+            previewCanvas.height = rect.height * window.devicePixelRatio;
+            pCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+
+        function setPreviewScene(index, event) {
+            if (event) event.stopPropagation();
+            currentScene = index;
+            document.getElementById('sceneBadge').textContent = sceneTitles[index];
+            
+            // Update tab styles
+            for (let i = 0; i < 3; i++) {
+                const tab = document.getElementById(`tab-${i}`);
+                if (i === index) {
+                    tab.className = "scene-tab bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold py-1.5 px-2 rounded-xl shadow transition";
+                } else {
+                    tab.className = "scene-tab bg-white/10 text-indigo-200 text-xs font-bold py-1.5 px-2 rounded-xl transition";
+                }
+            }
+            playPopSound(["C5", "G5"]);
+        }
+
+        function nextPreviewScene(event) {
+            const next = (currentScene + 1) % 3;
+            setPreviewScene(next, event);
+        }
+
+        function drawPreviewAnimation() {
+            const w = previewCanvas.width / window.devicePixelRatio;
+            const h = previewCanvas.height / window.devicePixelRatio;
+            animFrame += 0.04;
+
+            pCtx.clearRect(0, 0, w, h);
+
+            if (currentScene === 0) {
+                // SCENE 0: Cartoon & AI Video Scene (Flying Rocket & Cute Stars/Planets)
+                const grad = pCtx.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, "#1e1b4b");
+                grad.addColorStop(1, "#4c1d95");
+                pCtx.fillStyle = grad;
+                pCtx.fillRect(0, 0, w, h);
+
+                // Twinkling Stars
+                for (let i = 0; i < 14; i++) {
+                    const sx = ((i * 73 + animFrame * 25) % w);
+                    const sy = (i * 37) % h;
+                    pCtx.fillStyle = i % 2 === 0 ? "#fde047" : "#38bdf8";
+                    pCtx.beginPath();
+                    pCtx.arc(sx, sy, (Math.sin(animFrame + i) + 1.5) * 1.4, 0, Math.PI * 2);
+                    pCtx.fill();
+                }
+
+                // Cute Planet
+                pCtx.fillStyle = "#f472b6";
+                pCtx.beginPath();
+                pCtx.arc(w * 0.8, h * 0.3, 18, 0, Math.PI * 2);
+                pCtx.fill();
+                pCtx.strokeStyle = "#fde047";
+                pCtx.lineWidth = 3;
+                pCtx.beginPath();
+                pCtx.ellipse(w * 0.8, h * 0.3, 28, 7, -0.3, 0, Math.PI * 2);
+                pCtx.stroke();
+
+                // Bouncing Cartoon Character / Rocket
+                const rx = w * 0.32 + Math.sin(animFrame * 0.8) * 20;
+                const ry = h * 0.52 + Math.cos(animFrame * 1.5) * 10;
+
+                // Flame
+                pCtx.fillStyle = "#f97316";
+                pCtx.beginPath();
+                pCtx.moveTo(rx - 22, ry - 6);
+                pCtx.lineTo(rx - 38 - Math.random() * 10, ry);
+                pCtx.lineTo(rx - 22, ry + 6);
+                pCtx.fill();
+
+                // Rocket Body
+                pCtx.fillStyle = "#ffffff";
+                pCtx.beginPath();
+                pCtx.ellipse(rx, ry, 24, 13, 0, 0, Math.PI * 2);
+                pCtx.fill();
+
+                // Rocket Nose
+                pCtx.fillStyle = "#ef4444";
+                pCtx.beginPath();
+                pCtx.moveTo(rx + 18, ry - 9);
+                pCtx.lineTo(rx + 32, ry);
+                pCtx.lineTo(rx + 18, ry + 9);
+                pCtx.fill();
+
+                // Window
+                pCtx.fillStyle = "#38bdf8";
+                pCtx.beginPath();
+                pCtx.arc(rx + 4, ry, 6, 0, Math.PI * 2);
+                pCtx.fill();
+
+                // Label
+                pCtx.fillStyle = "#ffffff";
+                pCtx.font = "bold 12px 'Noto Sans Sinhala', sans-serif";
+                pCtx.fillText("✨ AI Cartoon & Video Generator", 14, 24);
+
+            } else if (currentScene === 1) {
+                // SCENE 1: AI Songs & Music Video Equalizer
+                const grad = pCtx.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, "#311042");
+                grad.addColorStop(1, "#831843");
+                pCtx.fillStyle = grad;
+                pCtx.fillRect(0, 0, w, h);
+
+                // Animated Sound Wave Bars
+                const barCount = 18;
+                const barWidth = (w - 40) / barCount;
+                for (let i = 0; i < barCount; i++) {
+                    const barHeight = 20 + Math.abs(Math.sin(animFrame * 1.8 + i * 0.5)) * 65;
+                    const bx = 20 + i * barWidth;
+                    const by = h - 25 - barHeight;
+
+                    pCtx.fillStyle = i % 3 === 0 ? "#fde047" : (i % 3 === 1 ? "#38bdf8" : "#f472b6");
+                    pCtx.beginPath();
+                    pCtx.roundRect(bx + 2, by, barWidth - 4, barHeight, 4);
+                    pCtx.fill();
+                }
+
+                // Floating Music Notes
+                const noteY = h * 0.32 + Math.sin(animFrame * 2) * 8;
+                pCtx.font = "26px sans-serif";
+                pCtx.fillText("🎵", w * 0.25, noteY);
+                pCtx.fillText("🎶", w * 0.65, h * 0.35 - Math.sin(animFrame * 2) * 8);
+
+                pCtx.fillStyle = "#fde047";
+                pCtx.font = "bold 12px 'Noto Sans Sinhala', sans-serif";
+                pCtx.fillText("🎤 AI සිංදු & Music Video Studio", 14, 24);
+
+            } else {
+                // SCENE 2: Mini Platformer Game Preview
+                const grad = pCtx.createLinearGradient(0, 0, 0, h);
+                grad.addColorStop(0, "#0f172a");
+                grad.addColorStop(1, "#1e3a8a");
+                pCtx.fillStyle = grad;
+                pCtx.fillRect(0, 0, w, h);
+
+                // Ground blocks
+                pCtx.fillStyle = "#10b981";
+                pCtx.fillRect(0, h - 22, w, 22);
+                pCtx.fillStyle = "#047857";
+                pCtx.fillRect(0, h - 14, w, 14);
+
+                // Jumping Hero Character
+                const jumpY = Math.abs(Math.sin(animFrame * 1.6)) * 48;
+                const heroX = w * 0.35;
+                const heroY = h - 46 - jumpY;
+
+                pCtx.fillStyle = "#facc15";
+                pCtx.beginPath();
+                pCtx.roundRect(heroX, heroY, 24, 24, 6);
+                pCtx.fill();
+
+                // Hero Eyes
+                pCtx.fillStyle = "#0f172a";
+                pCtx.fillRect(heroX + 14, heroY + 6, 4, 4);
+
+                // Floating Coin
+                const coinX = (w - ((animFrame * 60) % (w + 40)));
+                pCtx.fillStyle = "#fbbf24";
+                pCtx.beginPath();
+                pCtx.arc(coinX, h - 65, 9, 0, Math.PI * 2);
+                pCtx.fill();
+                pCtx.strokeStyle = "#ffffff";
+                pCtx.lineWidth = 2;
+                pCtx.stroke();
+
+                pCtx.fillStyle = "#38bdf8";
+                pCtx.font = "bold 12px 'Noto Sans Sinhala', sans-serif";
+                pCtx.fillText("🕹️ ඔයාගේම Game එකක් හදමු!", 14, 24);
+            }
+
+            requestAnimationFrame(drawPreviewAnimation);
+        }
+
+        /**
+         * Confetti Particle Burst System on Tap
+         */
+        const confCanvas = document.getElementById('confettiCanvas');
+        const cCtx = confCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeConfetti() {
+            confCanvas.width = window.innerWidth;
+            confCanvas.height = window.innerHeight;
+        }
+
+        function spawnConfetti(x, y) {
+            const colors = ['#fde047', '#38bdf8', '#f472b6', '#4ade80', '#fb923c', '#a855f7'];
+            for (let i = 0; i < 28; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2 + Math.random() * 6;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2,
+                    size: 5 + Math.random() * 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360
+                });
+            }
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.18; // Gravity
+                p.alpha -= 0.02;
+                p.rotation += 6;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                cCtx.save();
+                cCtx.globalAlpha = p.alpha;
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rotation * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                cCtx.restore();
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+
+        /**
+         * Interactive Card & Modal Handlers
+         */
+        function triggerMagicBurst(event, label) {
+            const x = event.clientX || window.innerWidth / 2;
+            const y = event.clientY || window.innerHeight / 3;
+            spawnConfetti(x, y);
+            playPopSound(["C5", "E5", "G5", "C6"]);
+        }
+
+        function selectTopic(cardEl, title, desc, sceneIndex, event) {
+            const rect = cardEl.getBoundingClientRect();
+            spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            setPreviewScene(sceneIndex);
+            playPopSound(["D5", "F#5", "A5"]);
+
+            // Show friendly info popup
+            document.getElementById('modalEmoji').textContent = cardEl.querySelector('span').textContent;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').textContent = desc + " — Note ලියන්නේ නැතුව Smart Phone එකෙන්ම ඉගෙනගමු!";
+            showModal();
+        }
+
+        function openJoinModal(event) {
+            const x = event.clientX || window.innerWidth / 2;
+            const y = event.clientY || window.innerHeight / 2;
+            spawnConfetti(x, y);
+            playPopSound(["C5", "E5", "G5", "B5", "C6"]);
+
+            document.getElementById('modalEmoji').textContent = "🎓🚀";
+            document.getElementById('modalTitle').textContent = "Certificate Course in AI";
+            document.getElementById('modalBody').textContent = "Note ලියන්නේ නැතුව Data ටිකක් දාගෙන ඔයාගේ Smart Phone එකත් අරගෙන එන්න. මාස 03 කින් පාඨමාලව සම්පූර්ණ කර ගන්න! — Chaagaa Institute of Copmuter Technologies";
+            showModal();
+        }
+
+        function showModal() {
+            const modal = document.getElementById('infoModal');
+            const box = document.getElementById('modalBox');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('infoModal');
+            const box = document.getElementById('modalBox');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 150);
+        }
+
+        // Initialize canvases on load and resize
+        window.addEventListener('resize', () => {
+            resizePreviewCanvas();
+            resizeConfetti();
+        });
+
+        window.onload = function () {
+            resizePreviewCanvas();
+            resizeConfetti();
+            drawPreviewAnimation();
+            animateConfetti();
+        };
+    </script>
+</body>
+</html>
